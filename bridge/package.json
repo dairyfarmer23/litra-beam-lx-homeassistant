@@ -1,0 +1,30 @@
+{
+  "name": "litra-bridge",
+  "version": "1.0.0",
+  "description": "Tiny HTTP wrapper around the `litra` (Rust) CLI so Home Assistant (or anything else on your LAN) can control a Logitech Litra Beam LX plugged into this host.",
+  "main": "server.js",
+  "bin": {
+    "litra-bridge": "server.js"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_GITHUB_USER/litra-beam-lx-homeassistant.git"
+  },
+  "keywords": [
+    "logitech",
+    "litra",
+    "beam-lx",
+    "home-assistant",
+    "alexa",
+    "hue",
+    "hid",
+    "rgb"
+  ]
+}

@@ -1,0 +1,36 @@
+# Secrets — never commit these
+.token
+*.token
+secrets.yaml
+!homeassistant/secrets.example.yaml
+
+# Local LaunchAgent (contains your real username)
+com.*.litra-bridge.plist
+!bridge/com.example.litra-bridge.plist
+
+# Log files
+*.log
+stdout.log
+stderr.log
+
+# Home Assistant runtime state (copied configs used during development)
+homeassistant/configuration.yaml
+homeassistant/automations.yaml
+homeassistant/scripts.yaml
+homeassistant/scenes.yaml
+homeassistant/.storage/
+homeassistant/.cloud/
+homeassistant/*.db
+homeassistant/*.db-*
+homeassistant/.HA_VERSION
+homeassistant/home-assistant.log*
+homeassistant/deps/
+homeassistant/tts/
+homeassistant/blueprints/
+
+# Node / system junk
+node_modules/
+.DS_Store
+*.swp
+.idea/
+.vscode/

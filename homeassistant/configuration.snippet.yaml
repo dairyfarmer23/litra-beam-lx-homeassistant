@@ -1,0 +1,50 @@
+# Add this block to your Home Assistant `configuration.yaml`.
+#
+# Replace the URL host if the bridge isn't on the same machine as HA.
+# - If HA is in Docker on the same Mac as the Litra: use `host.docker.internal`
+# - If HA is on a Raspberry Pi and the Litra is on a separate Mac: use the Mac's
+#   LAN IP (set a DHCP reservation so it doesn't change).
+#
+# The token referenced as `!secret litra_token` must exist in `secrets.yaml`.
+
+rest_command:
+  litra_on:
+    url: "http://host.docker.internal:8765/on"
+    method: POST
+    headers:
+      X-Auth: !secret litra_token
+  litra_off:
+    url: "http://host.docker.internal:8765/off"
+    method: POST
+    headers:
+      X-Auth: !secret litra_token
+  litra_toggle:
+    url: "http://host.docker.internal:8765/toggle"
+    method: POST
+    headers:
+      X-Auth: !secret litra_token
+  litra_brightness:
+    url: "http://host.docker.internal:8765/brightness?v={{ value }}"
+    method: POST
+    headers:
+      X-Auth: !secret litra_token
+  litra_temperature:
+    url: "http://host.docker.internal:8765/temperature?v={{ value }}"
+    method: POST
+    headers:
+      X-Auth: !secret litra_token
+  litra_back_brightness:
+    url: "http://host.docker.internal:8765/back-brightness?v={{ value }}"
+    method: POST
+    headers:
+      X-Auth: !secret litra_token
+  litra_back_color:
+    url: "http://host.docker.internal:8765/back-color?color={{ color }}"
+    method: POST
+    headers:
+      X-Auth: !secret litra_token
+  litra_rainbow:
+    url: "http://host.docker.internal:8765/rainbow"
+    method: POST
+    headers:
+      X-Auth: !secret litra_token

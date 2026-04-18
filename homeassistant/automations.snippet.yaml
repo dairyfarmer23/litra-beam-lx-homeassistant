@@ -1,0 +1,112 @@
+# Append these automations to your Home Assistant `automations.yaml`.
+#
+# Replace `light.lounge` with whichever Hue group you want the Litra to follow.
+# The group can be a room/zone on the Hue bridge or any other HA light entity.
+#
+# Why use a group instead of native Alexa? Because the Hue bridge's existing
+# Alexa skill already handles voice routing. Making the Litra follow a Hue
+# entity piggybacks on that — no Nabu Casa subscription, no AWS Lambda.
+
+- id: lounge_litra_follow_on
+  alias: Lounge → Litra follows on
+  description: When the Hue Lounge room turns on, turn on the Litra (front + rainbow back).
+  trigger:
+    - platform: state
+      entity_id: light.lounge
+      from: "off"
+      to: "on"
+  condition: []
+  action:
+    - service: rest_command.litra_on
+  mode: single
+
+- id: lounge_litra_follow_off
+  alias: Lounge → Litra follows off
+  description: When the Hue Lounge room turns off, turn off the Litra (front + back blanked).
+  trigger:
+    - platform: state
+      entity_id: light.lounge
+      from: "on"
+      to: "off"
+  condition: []
+  action:
+    - service: rest_command.litra_off
+  mode: single
+
+- id: lounge_litra_brightness_sync
+  alias: Lounge brightness → Litra brightness (front + back)
+  description: >
+    Mirror the Lounge brightness slider onto both Litra panels. `mode: restart`
+    plus the 0.6s delay debounces rapid slider motion so only the final value
+    hits the Litra — the HID channel can't take a flood of writes.
+  trigger:
+    - platform: state
+      entity_id: light.lounge
+  condition:
+    - condition: template
+      value_template: >
+        {{ is_state('light.lounge', 'on')
+           and state_attr('light.lounge', 'brightness') is not none }}
+  action:
+    - delay: "00:00:00.6"
+    - variables:
+        pct: >
+          {{ [[((state_attr('light.lounge', 'brightness') | int(0))
+                 / 255 * 100) | round(0) | int, 1] | max, 100] | min }}
+    - service: rest_command.litra_brightness
+      data:
+        value: "{{ pct }}"
+    - service: rest_command.litra_back_brightness
+      data:
+        value: "{{ pct }}"
+  mode: restart
+
+- id: litra_circadian_temperature
+  alias: Litra circadian white temperature
+  description: >
+    Keep the Litra front panel's white balance in step with the time of day.
+    Runs every 15 min while the Lounge is on and whenever the Lounge turns on,
+    so the right warmth is set immediately on power-up. Values are multiples
+    of 100K between 2700K (night) and 6500K (midday), the Beam LX's range.
+  trigger:
+    - platform: time_pattern
+      minutes: "/15"
+    - platform: state
+      entity_id: light.lounge
+      to: "on"
+  condition:
+    - condition: state
+      entity_id: light.lounge
+      state: "on"
+  action:
+    - variables:
+        hour_to_kelvin:
+          0: 2700
+          1: 2700
+          2: 2700
+          3: 2700
+          4: 2700
+          5: 2800
+          6: 3200
+          7: 3800
+          8: 4500
+          9: 5200
+          10: 5800
+          11: 6200
+          12: 6500
+          13: 6500
+          14: 6500
+          15: 6200
+          16: 5800
+          17: 5200
+          18: 4500
+          19: 3800
+          20: 3200
+          21: 2900
+          22: 2700
+          23: 2700
+        target_k: "{{ hour_to_kelvin[now().hour] }}"
+    - service: rest_command.litra_temperature
+      data:
+        value: "{{ target_k }}"
+  mode: restart

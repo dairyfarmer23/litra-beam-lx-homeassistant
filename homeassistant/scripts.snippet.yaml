@@ -1,0 +1,56 @@
+# Append these scripts to your Home Assistant `scripts.yaml`. Each becomes an
+# entity like `script.desk_light_on` that can be exposed to Alexa/Google as a
+# scene, triggered from the HA UI, or called from other automations.
+
+desk_light_on:
+  alias: Desk Light On
+  sequence:
+    - service: rest_command.litra_on
+
+desk_light_off:
+  alias: Desk Light Off
+  sequence:
+    - service: rest_command.litra_off
+
+desk_light_bright:
+  alias: Desk Light Bright
+  sequence:
+    - service: rest_command.litra_on
+    - service: rest_command.litra_brightness
+      data:
+        value: 100
+    - service: rest_command.litra_temperature
+      data:
+        value: 5000
+
+desk_light_warm:
+  alias: Desk Light Warm
+  sequence:
+    - service: rest_command.litra_on
+    - service: rest_command.litra_brightness
+      data:
+        value: 40
+    - service: rest_command.litra_temperature
+      data:
+        value: 2700
+
+# Combined Hue + Litra "Lounge" helpers. Prefer these when you want both the
+# Hue bulbs and the Litra to move together in a single action (e.g. exposed
+# to Alexa as a scene). The follow-on/follow-off automations above handle
+# the reverse: any change to light.lounge is mirrored to the Litra.
+
+lounge_on:
+  alias: Lounge On (Hue + Litra)
+  sequence:
+    - service: light.turn_on
+      target:
+        entity_id: light.lounge
+    - service: rest_command.litra_on
+
+lounge_off:
+  alias: Lounge Off (Hue + Litra)
+  sequence:
+    - service: light.turn_off
+      target:
+        entity_id: light.lounge
+    - service: rest_command.litra_off

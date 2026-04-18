@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  LaunchAgent template for the litra-bridge HTTP service on macOS.
+
+  Before loading:
+    1. Replace every YOUR_USERNAME with your macOS username.
+    2. Place a file containing your token at /Users/YOUR_USERNAME/litra-bridge/.token
+       (chmod 600) — or swap LITRA_TOKEN_FILE for LITRA_TOKEN with the value inline.
+    3. Copy this file to:
+         /Users/YOUR_USERNAME/Library/LaunchAgents/com.YOUR_USERNAME.litra-bridge.plist
+    4. Load it:
+         launchctl load -w ~/Library/LaunchAgents/com.YOUR_USERNAME.litra-bridge.plist
+
+  The service runs as your user (LaunchAgent, not LaunchDaemon) because macOS USB
+  permissions are friendliest in the login session.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.YOUR_USERNAME.litra-bridge</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/opt/homebrew/bin/node</string>
+        <string>/Users/YOUR_USERNAME/litra-bridge/server.js</string>
+    </array>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>LITRA_TOKEN_FILE</key>
+        <string>/Users/YOUR_USERNAME/litra-bridge/.token</string>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/bin:/bin</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/YOUR_USERNAME/litra-bridge/stdout.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/YOUR_USERNAME/litra-bridge/stderr.log</string>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/YOUR_USERNAME/litra-bridge</string>
+</dict>
+</plist>
