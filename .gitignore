@@ -34,3 +34,6 @@ node_modules/
 *.swp
 .idea/
 .vscode/
+
+# Marketing brief lives in a separate private repo — never commit it here
+marketing/
