@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-labelledby="hero-title hero-desc" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'JetBrains Mono', monospace">
+  <title id="hero-title">litra-beam-lx-homeassistant</title>
+  <desc id="hero-desc">MIT bridge that exposes the Logitech Litra Beam LX front key light and 7-zone RGB back panel to Home Assistant, routed through the existing Hue-to-Alexa skill. 7 zones. 300ms HID write floor. Zero dollars per month.</desc>
+
+  <defs>
+    <!-- Rainbow palette — 7 zones, matches the physical Litra Beam LX rear panel -->
+    <linearGradient id="rainbow" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0"     stop-color="#e04a3a"/>
+      <stop offset="0.1666" stop-color="#f08a2a"/>
+      <stop offset="0.3333" stop-color="#f0c93a"/>
+      <stop offset="0.5"    stop-color="#3aa84a"/>
+      <stop offset="0.6666" stop-color="#2ea3bf"/>
+      <stop offset="0.8333" stop-color="#2a5ccf"/>
+      <stop offset="1"      stop-color="#7a3ab0"/>
+    </linearGradient>
+    <!-- Subtle radial vignette behind the device so the rainbow bloom reads -->
+    <radialGradient id="bloom" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0"   stop-color="#f5f5f2" stop-opacity="0.08"/>
+      <stop offset="0.6" stop-color="#f5f5f2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Matte-black canvas -->
+  <rect width="1280" height="440" fill="#0a0806"/>
+
+  <!-- Top rainbow stripe: 7 equal segments -->
+  <g>
+    <rect x="0"     y="0" width="182.857" height="8" fill="#e04a3a"/>
+    <rect x="182.857" y="0" width="182.857" height="8" fill="#f08a2a"/>
+    <rect x="365.714" y="0" width="182.857" height="8" fill="#f0c93a"/>
+    <rect x="548.571" y="0" width="182.857" height="8" fill="#3aa84a"/>
+    <rect x="731.428" y="0" width="182.857" height="8" fill="#2ea3bf"/>
+    <rect x="914.286" y="0" width="182.857" height="8" fill="#2a5ccf"/>
+    <rect x="1097.143" y="0" width="182.857" height="8" fill="#7a3ab0"/>
+  </g>
+
+  <!-- LEFT HALF: copy block -->
+  <g transform="translate(72, 88)">
+    <!-- Eyebrow -->
+    <text x="0" y="0" font-size="13" font-weight="600" fill="#f08a2a" letter-spacing="3">LAUNCH · v1</text>
+
+    <!-- Headline, with the second line in rainbow gradient -->
+    <text x="0" y="54" font-size="56" font-weight="700" fill="#f5f5f2" letter-spacing="-1.5">Your desk light</text>
+    <text x="0" y="114" font-size="56" font-weight="700" letter-spacing="-1.5">
+      <tspan fill="#f5f5f2">should </tspan><tspan fill="url(#rainbow)">follow a Hue scene</tspan><tspan fill="#f5f5f2">.</tspan>
+    </text>
+
+    <!-- Subhead -->
+    <text x="0" y="168" font-size="17" fill="#c8c0b0" font-family="ui-sans-serif, -apple-system, 'Segoe UI', system-ui, sans-serif">
+      <tspan x="0" dy="0">MIT bridge that exposes the Logitech Litra Beam LX —</tspan>
+      <tspan x="0" dy="26">front key light + 7-zone RGB — to Home Assistant,</tspan>
+      <tspan x="0" dy="26">through the existing Hue↔Alexa skill. No Nabu Casa.</tspan>
+    </text>
+
+    <!-- Repo chip -->
+    <g transform="translate(0, 250)">
+      <rect x="0" y="0" width="568" height="44" fill="none" stroke="#2a2622" stroke-width="1"/>
+      <text x="18" y="28" font-size="14" fill="#f08a2a" font-weight="700">❯</text>
+      <text x="42" y="28" font-size="14" fill="#c8c0b0">
+        github.com / <tspan fill="#f5f5f2" font-weight="600">dairyfarmer23</tspan> / <tspan fill="#f5f5f2" font-weight="600">litra-beam-lx-homeassistant</tspan>
+      </text>
+    </g>
+
+    <!-- Chips: license, platform, runtime -->
+    <g transform="translate(0, 316)" font-size="12" font-weight="600">
+      <g>
+        <rect x="0" y="0" width="58" height="26" fill="none" stroke="#3a342e"/>
+        <text x="29" y="18" text-anchor="middle" fill="#c8c0b0">MIT</text>
+      </g>
+      <g transform="translate(70, 0)">
+        <rect x="0" y="0" width="76" height="26" fill="none" stroke="#3a342e"/>
+        <text x="38" y="18" text-anchor="middle" fill="#c8c0b0">macOS</text>
+      </g>
+      <g transform="translate(158, 0)">
+        <rect x="0" y="0" width="94" height="26" fill="none" stroke="#3a342e"/>
+        <text x="47" y="18" text-anchor="middle" fill="#c8c0b0">Node 18+</text>
+      </g>
+      <g transform="translate(264, 0)">
+        <rect x="0" y="0" width="68" height="26" fill="none" stroke="#3a342e"/>
+        <text x="34" y="18" text-anchor="middle" fill="#c8c0b0">$0/mo</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- RIGHT HALF: Beam LX rear panel rendering -->
+  <g transform="translate(760, 60)">
+    <!-- Glow halo -->
+    <rect x="-60" y="40" width="560" height="320" fill="url(#bloom)"/>
+
+    <!-- Device frame: a horizontal bar, slightly angled via transform for interest -->
+    <g transform="translate(32, 120) rotate(-6)">
+      <!-- Outer bezel -->
+      <rect x="0" y="0" width="420" height="88" rx="6" fill="#1a1612" stroke="#3a342e" stroke-width="1"/>
+      <!-- Inner panel background -->
+      <rect x="8" y="8" width="404" height="72" rx="3" fill="#050403"/>
+
+      <!-- 7 zones, ordered left to right: red, orange, yellow, green, cyan, blue, purple -->
+      <g>
+        <rect x="12" y="12" width="54" height="64" fill="#e04a3a"/>
+        <rect x="70" y="12" width="54" height="64" fill="#f08a2a"/>
+        <rect x="128" y="12" width="54" height="64" fill="#f0c93a"/>
+        <rect x="186" y="12" width="54" height="64" fill="#3aa84a"/>
+        <rect x="244" y="12" width="54" height="64" fill="#2ea3bf"/>
+        <rect x="302" y="12" width="54" height="64" fill="#2a5ccf"/>
+        <rect x="360" y="12" width="54" height="64" fill="#7a3ab0"/>
+      </g>
+
+      <!-- Soft inner highlight to imply light bloom -->
+      <rect x="12" y="12" width="402" height="12" fill="#f5f5f2" opacity="0.08"/>
+    </g>
+
+    <!-- Label underneath, right-aligned -->
+    <text x="470" y="288" font-size="10" fill="#7a7268" letter-spacing="2" text-anchor="end">REAR · 7 ZONES</text>
+    <text x="470" y="305" font-size="10" fill="#7a7268" letter-spacing="2" text-anchor="end">300 MS BETWEEN WRITES</text>
+  </g>
+
+  <!-- Bottom rule + small footer ticks -->
+  <line x1="72" y1="408" x2="1208" y2="408" stroke="#2a2622" stroke-width="1"/>
+  <text x="72" y="428" font-size="11" fill="#7a7268" letter-spacing="2">ALEXA → AMAZON → HUE CLOUD → HUE BRIDGE → HOME ASSISTANT → BRIDGE → LITRA BEAM LX</text>
+</svg>
